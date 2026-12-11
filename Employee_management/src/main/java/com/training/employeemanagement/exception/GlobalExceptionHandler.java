@@ -1,9 +1,12 @@
+
 package com.training.employeemanagement.exception;
 
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -12,39 +15,78 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    private static final Logger logger =
+            LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
     @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<Map<String,Object>> notFound(ResourceNotFoundException ex) {
+    public ResponseEntity<Map<String, Object>> notFound(
+            ResourceNotFoundException ex) {
+
         return build(HttpStatus.NOT_FOUND, ex.getMessage());
     }
+
     @ExceptionHandler(DuplicateEmployeeException.class)
-    public ResponseEntity<Map<String,Object>> duplicate(DuplicateEmployeeException ex) {
+    public ResponseEntity<Map<String, Object>> duplicate(
+            DuplicateEmployeeException ex) {
+
         return build(HttpStatus.CONFLICT, ex.getMessage());
     }
+
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<Map<String,Object>> badRequest(IllegalArgumentException ex) {
+    public ResponseEntity<Map<String, Object>> badRequest(
+            IllegalArgumentException ex) {
+
         return build(HttpStatus.BAD_REQUEST, ex.getMessage());
     }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Map<String,Object>> validation(MethodArgumentNotValidException ex) {
-        Map<String,String> errors = new LinkedHashMap<>();
-        ex.getBindingResult().getFieldErrors().forEach(error -> errors.putIfAbsent(error.getField(), error.getDefaultMessage()));
-        Map<String,Object> body = new LinkedHashMap<>();
+    public ResponseEntity<Map<String, Object>> validation(
+            MethodArgumentNotValidException ex) {
+
+        Map<String, String> errors = new LinkedHashMap<>();
+
+        ex.getBindingResult().getFieldErrors().forEach(
+                error -> errors.putIfAbsent(
+                        error.getField(),
+                        error.getDefaultMessage()
+                )
+        );
+
+        Map<String, Object> body = new LinkedHashMap<>();
+
         body.put("timestamp", LocalDateTime.now());
         body.put("status", HttpStatus.BAD_REQUEST.value());
         body.put("error", "Validation Failed");
         body.put("messages", errors);
+
         return ResponseEntity.badRequest().body(body);
     }
+
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<Map<String,Object>> general(Exception ex) {
-        return build(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected error occurred");
+    public ResponseEntity<Map<String, Object>> general(Exception ex) {
+
+        // Log the complete exception in the application terminal
+        logger.error("Unexpected error occurred: ", ex);
+
+        // Keep the API response generic
+        return build(
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                "An unexpected error occurred"
+        );
     }
-    private ResponseEntity<Map<String,Object>> build(HttpStatus status, String message) {
-        Map<String,Object> body = new LinkedHashMap<>();
+
+    private ResponseEntity<Map<String, Object>> build(
+            HttpStatus status,
+            String message) {
+
+        Map<String, Object> body = new LinkedHashMap<>();
+
         body.put("timestamp", LocalDateTime.now());
         body.put("status", status.value());
         body.put("error", status.getReasonPhrase());
         body.put("message", message);
+
         return ResponseEntity.status(status).body(body);
     }
 }
