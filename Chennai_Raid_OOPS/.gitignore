@@ -1,0 +1,9 @@
+﻿# Compiled Java files
+*.class
+
+# Build output folders
+out/
+.verify/
+
+# Generated output
+output.txt
