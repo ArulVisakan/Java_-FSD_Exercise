@@ -6,8 +6,8 @@ React 19 + Vite + React Router + Axios frontend for the Stage 5 Approval Workflo
 
 ## Live Deployment
 
-- **Frontend (Vercel):** _Pending deployment_
-- **Backend API (Render):** _Pending deployment_
+- **Frontend (Vercel):** [https://java-fsd-exercise-two.vercel.app](https://java-fsd-exercise-two.vercel.app)
+- **Backend API (Render):** [https://arul-approval-workflow-api.onrender.com](https://arul-approval-workflow-api.onrender.com) (`GET /api/health` → `{"status":"UP"}`)
 
 ## Architecture (HttpOnly Cookie + CSRF)
 - All API requests use `baseURL: '/api'` with `withCredentials: true` and `XSRF-TOKEN` -> `X-XSRF-TOKEN`.
