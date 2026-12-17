@@ -16,6 +16,6 @@ Repository maintained by **Arul Visakan** (`arulvisakan0224@gmail.com`) — [Git
 
 ## Live Deployment
 
-- **Frontend (Vercel):** _Pending deployment_
-- **Backend API (Render):** _Pending deployment_
+- **Frontend (Vercel):** [https://java-fsd-exercise-two.vercel.app](https://java-fsd-exercise-two.vercel.app)
+- **Backend API (Render):** [https://arul-approval-workflow-api.onrender.com](https://arul-approval-workflow-api.onrender.com) (`GET /api/health` → `{"status":"UP"}`)
 - **Render Blueprint:** [`render.yaml`](./render.yaml)
