@@ -3,9 +3,9 @@
 Maintained by **Arul Visakan** (`arulvisakan0224@gmail.com`).
 
 ## Live Deployment
-- **Backend API (Render):** _Pending deployment_
-- **Health Check:** `/api/health`
-- **Swagger UI:** `/swagger-ui/index.html`
+- **Backend API (Render):** [https://arul-approval-workflow-api.onrender.com](https://arul-approval-workflow-api.onrender.com)
+- **Health Check:** [https://arul-approval-workflow-api.onrender.com/api/health](https://arul-approval-workflow-api.onrender.com/api/health)
+- **Swagger UI:** [https://arul-approval-workflow-api.onrender.com/swagger-ui/index.html](https://arul-approval-workflow-api.onrender.com/swagger-ui/index.html)
 
 
 Spring Boot 3.5.7 · Java 21 · MongoDB · Spring Security · JJWT 0.12.6 · springdoc OpenAPI.
